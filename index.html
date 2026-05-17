@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room 05 Week 5 Humanities Slides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg:#020617;
+      --card:rgba(255,255,255,0.04);
+      --line:rgba(255,255,255,0.12);
+      --cyan:#00f3ff;
+      --gold:#facc15;
+      --pink:#ff00ea;
+      --green:#10b981;
+      --orange:#f97316;
+      --purple:#a855f7;
+      --blue:#38bdf8;
+    }
+
+    body{
+      margin:0;
+      background-color:var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(0,243,255,.12) 0%, transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(255,0,234,.10) 0%, transparent 30%),
+        radial-gradient(circle at 60% 85%, rgba(16,185,129,.12) 0%, transparent 28%),
+        radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 65%);
+      font-family:'Quicksand', Arial, sans-serif;
+      color:white;
+      min-height:100vh;
+    }
+
+    .orbitron{font-family:'Orbitron', sans-serif;}
+    .marker{font-family:'Permanent Marker', cursive;}
+
+    .slide{display:none;animation:slideIn .3s ease-out;}
+    .slide.active{display:block;}
+
+    @keyframes slideIn{
+      from{opacity:0;transform:translateY(12px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    .glass-card{
+      background:var(--card);
+      backdrop-filter:blur(12px);
+      border:1px solid var(--line);
+      border-radius:1.5rem;
+      box-shadow:0 20px 50px rgba(0,0,0,.25);
+    }
+
+    .btn-nav{
+      transition:all .3s ease;
+      border:1px solid rgba(255,255,255,.12);
+      font-family:'Orbitron', sans-serif;
+      letter-spacing:1px;
+    }
+
+    .btn-nav.active{
+      background:var(--cyan);
+      color:#000;
+      box-shadow:0 0 25px rgba(0,243,255,.45);
+      border-color:white;
+      transform:translateY(-2px);
+    }
+
+    .btn-nav:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,255,255,.35);
+    }
+
+    .theme-pill{
+      padding:4px 12px;
+      border-radius:999px;
+      font-size:.68rem;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      display:inline-block;
+    }
+
+    .walt-box{
+      background:rgba(56,189,248,.08);
+      border:1px solid rgba(56,189,248,.30);
+      border-left:5px solid var(--cyan);
+      border-radius:1rem;
+      padding:1rem;
+    }
+
+    .sc-box{
+      background:rgba(16,185,129,.08);
+      border:1px solid rgba(16,185,129,.30);
+      border-left:5px solid var(--green);
+      border-radius:1rem;
+      padding:1rem;
+    }
+
+    .mission-card{
+      background:rgba(250,204,21,.08);
+      border:1px solid rgba(250,204,21,.25);
+      border-left:5px solid var(--gold);
+      border-radius:1rem;
+      padding:1rem;
+    }
+
+    .task-step{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:1rem;
+      padding:1rem;
+    }
+
+    .step-num{
+      background:var(--cyan);
+      color:black;
+      min-width:28px;
+      height:28px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      margin-right:.6rem;
+      font-family:'Orbitron', sans-serif;
+      font-size:.75rem;
+    }
+
+    .glow-title{
+      text-shadow:0 0 20px rgba(0,243,255,.28);
+    }
+
+    .link-btn{
+      display:inline-block;
+      padding:.85rem 1rem;
+      border-radius:1rem;
+      font-family:'Orbitron', sans-serif;
+      font-size:.7rem;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      transition:all .25s ease;
+      text-align:center;
+    }
+
+    .link-btn:hover{
+      transform:scale(1.03) translateY(-1px);
+      filter:brightness(1.1);
+    }
+
+    .timer-panel{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:1rem;
+      padding:.8rem;
+      display:flex;
+      align-items:center;
+      gap:.7rem;
+      flex-wrap:wrap;
+    }
+
+    .timer-display{
+      font-family:'Orbitron', sans-serif;
+      font-size:1.6rem;
+      font-weight:900;
+      color:var(--cyan);
+      min-width:110px;
+      text-align:center;
+    }
+
+    .timer-panel button{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:.75rem;
+      padding:.55rem .7rem;
+      font-size:.75rem;
+      font-weight:900;
+      color:white;
+      transition:.2s;
+    }
+
+    .timer-panel button:hover{
+      background:var(--gold);
+      color:black;
+    }
+
+    .check-item{
+      display:flex;
+      gap:1rem;
+      align-items:flex-start;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:1rem;
+      padding:1rem;
+    }
+
+    .footer-time{
+      background:rgba(0,0,0,.76);
+      backdrop-filter:blur(10px);
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+  </style>
+</head>
+
+<body class="p-4 md:p-8">
+
+  <header class="max-w-6xl mx-auto mb-8 text-center">
+    <h1 class="text-4xl md:text-6xl font-black orbitron mb-2 tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-emerald-400 glow-title">
+      WEEK 5 HUMANITIES
+    </h1>
+    <p class="text-slate-400 marker text-lg md:text-xl mb-7">Our Roots • Our Voices • Our Future</p>
+
+    <nav class="flex flex-wrap gap-3 justify-center">
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px] active" onclick="showSlide(event,'tuesday')">TUE: READING</button>
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px]" onclick="showSlide(event,'wednesday')">WED: BODY</button>
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px]" onclick="showSlide(event,'thursday2')">THU P2: CONCLUSION</button>
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px]" onclick="showSlide(event,'thursday3')">THU P3: DRAFT PUSH</button>
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px]" onclick="showSlide(event,'friday')">FRI: CHECK</button>
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px]" onclick="showSlide(event,'links')">LINKS</button>
+      <button class="btn-nav px-5 py-3 rounded-xl bg-slate-900 text-[10px]" onclick="showSlide(event,'checklist')">CHECKLIST</button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto pb-24">
+
+    <!-- TUESDAY -->
+    <section id="tuesday" class="slide active">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-cyan-400 rounded-full shadow-[0_0_18px_#00f3ff]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-cyan-300">Pandora’s Box Reading Rotation</h2>
+          <span class="theme-pill bg-cyan-500/20 text-cyan-300">TUESDAY FOCUS: READ • THINK • CONNECT</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="walt-box">
+          <p class="text-xs orbitron text-cyan-300 uppercase font-black tracking-widest mb-2">WALT</p>
+          <p class="text-lg font-bold">We are learning to identify key facts and ideas in <em>Pandora’s Box</em> and connect them to choices, consequences, hope, and our own voices.</p>
+        </div>
+        <div class="sc-box">
+          <p class="text-xs orbitron text-emerald-300 uppercase font-black tracking-widest mb-2">Success Criteria</p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm md:text-base">
+            <li>I can read or listen carefully to the text.</li>
+            <li>I can complete my group task in full sentences.</li>
+            <li>I can choose one powerful word or idea that connects to my speech.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-6">
+        <div class="glass-card p-6 border-cyan-500/30 lg:col-span-2">
+          <h3 class="orbitron text-xl font-black text-yellow-300 mb-4">YOUR MISSION</h3>
+          <p class="text-slate-300 leading-relaxed mb-4">Today you will complete your <strong>Pandora’s Box Reading Rotation</strong>. Open the reading rotation, find your group, and complete your task in your Humanities book.</p>
+          <p class="text-slate-300 leading-relaxed">You are searching for ideas about <strong class="text-cyan-300">choices</strong>, <strong class="text-pink-300">consequences</strong>, <strong class="text-orange-300">trouble</strong>, <strong class="text-yellow-300">hope</strong>, and <strong class="text-emerald-300">voice</strong>.</p>
+        </div>
+
+        <div class="glass-card p-6 border-pink-500/30">
+          <h3 class="orbitron text-xl font-black text-pink-300 mb-4">PLENARY</h3>
+          <p class="text-sm text-slate-300 mb-4">We will finish with a Blooket to check what we understood from today’s reading.</p>
+          <a class="link-btn w-full bg-pink-600 hover:bg-pink-500 text-white" target="_blank" href="https://dashboard.blooket.com/set/6a09a4cf93e4e9542dfc9a72">Open Blooket</a>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 border-emerald-500/30 mb-6">
+        <h3 class="orbitron text-xl font-black text-emerald-300 mb-4">YOUR TASK</h3>
+        <div class="grid md:grid-cols-5 gap-3">
+          <div class="task-step"><span class="step-num">1</span><span>Open the Reading Rotation.</span></div>
+          <div class="task-step"><span class="step-num">2</span><span>Find your group.</span></div>
+          <div class="task-step"><span class="step-num">3</span><span>Read or listen to the text.</span></div>
+          <div class="task-step"><span class="step-num">4</span><span>Complete your task in your book.</span></div>
+          <div class="task-step"><span class="step-num">5</span><span>Write your speech bridge.</span></div>
+        </div>
+        <div class="mt-5 p-4 bg-yellow-400/10 border border-yellow-400/25 rounded-xl">
+          <p class="marker text-xl text-yellow-300">Speech Bridge: One powerful word or idea from Pandora’s Box is ______ because ______.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a class="link-btn bg-yellow-400 text-black" target="_blank" href="https://mohis79.github.io/pandora/">Open Reading Rotation</a>
+        <a class="link-btn bg-cyan-600 text-white" target="_blank" href="https://bairdcallumj-alt.github.io/pandora/">Open Pandora’s Box Text</a>
+        <a class="link-btn bg-emerald-600 text-white" target="_blank" href="https://classroom.google.com/c/ODQ0NTY3MzM2Mzc1/a/ODYzODM3OTI3NDky/details">Open Google Classroom Task</a>
+      </div>
+    </section>
+
+    <!-- WEDNESDAY -->
+    <section id="wednesday" class="slide">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-purple-500 rounded-full shadow-[0_0_18px_#a855f7]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-purple-300">Continue Body Paragraphs</h2>
+          <span class="theme-pill bg-purple-500/20 text-purple-300">WEDNESDAY FOCUS: DETAIL • EXPLAIN • LINK</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="walt-box">
+          <p class="text-xs orbitron text-cyan-300 uppercase font-black tracking-widest mb-2">WALT</p>
+          <p class="text-lg font-bold">We are learning to build clear body paragraphs using a point, example, explanation, and link to our speech message.</p>
+        </div>
+        <div class="sc-box">
+          <p class="text-xs orbitron text-emerald-300 uppercase font-black tracking-widest mb-2">Success Criteria</p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm md:text-base">
+            <li>I can continue writing after my hook/introduction.</li>
+            <li>I can write a clear body paragraph with detail.</li>
+            <li>I can explain why my idea matters.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-6">
+        <div class="glass-card p-6 border-purple-500/30 lg:col-span-2">
+          <h3 class="orbitron text-xl font-black text-purple-300 mb-4">YOUR MISSION</h3>
+          <p class="text-slate-300">You should already have your <strong>hook/introduction</strong>. Today you will keep building your body paragraphs so your speech has strong ideas, examples, and explanation.</p>
+        </div>
+        <div class="glass-card p-6 border-cyan-500/30">
+          <h3 class="orbitron text-xl font-black text-cyan-300 mb-4">PARAGRAPH TARGET</h3>
+          <p class="marker text-2xl text-yellow-300">Personal • Community • Future</p>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 border-yellow-500/30 mb-6">
+        <h3 class="orbitron text-xl font-black text-yellow-300 mb-4">YOUR TASK</h3>
+        <div class="grid md:grid-cols-5 gap-3">
+          <div class="task-step"><span class="step-num">1</span>Open your speech draft.</div>
+          <div class="task-step"><span class="step-num">2</span>Find where your intro ends.</div>
+          <div class="task-step"><span class="step-num">3</span>Continue your current paragraph.</div>
+          <div class="task-step"><span class="step-num">4</span>Add detail and examples.</div>
+          <div class="task-step"><span class="step-num">5</span>Reread to check it makes sense.</div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="glass-card p-6 border-orange-500/30">
+          <h3 class="orbitron text-xl font-black text-orange-300 mb-3">TEACHER MODEL</h3>
+          <p class="text-sm text-slate-400 uppercase font-bold mb-1">Basic</p>
+          <p class="italic text-slate-300 mb-4">My culture is important.</p>
+          <p class="text-sm text-slate-400 uppercase font-bold mb-1">Stronger</p>
+          <p class="italic text-slate-200">My culture is important because it carries the stories, values, and lessons of the people who came before me. When I understand where I come from, I can stand stronger in who I am and speak with pride about my future.</p>
+        </div>
+        <div class="glass-card p-6 border-emerald-500/30">
+          <h3 class="orbitron text-xl font-black text-emerald-300 mb-3">PLENARY</h3>
+          <p class="marker text-xl text-yellow-300">Read your best sentence to a partner.</p>
+          <p class="text-slate-300 mt-3">Partner says: <strong>“Your message is clear because ______.”</strong></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a class="link-btn bg-cyan-600 text-white" target="_blank" href="https://docs.google.com/document/d/1ni-vP1zjzzSXeT7LSiosMsge4tDWk32u69wbVX8OSg4/edit?tab=t.0">Open Speech Draft</a>
+        <a class="link-btn bg-emerald-600 text-white" target="_blank" href="https://classroom.google.com/c/ODQ0NTY3MzM2Mzc1/a/ODYzODM3OTI3NDky/details">Open Google Classroom Task</a>
+      </div>
+    </section>
+
+    <!-- THURSDAY P2 -->
+    <section id="thursday2" class="slide">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-yellow-400 rounded-full shadow-[0_0_18px_#facc15]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-yellow-300">Conclusion Builder</h2>
+          <span class="theme-pill bg-yellow-500/20 text-yellow-300">THURSDAY P2: FINISH WITH IMPACT</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="walt-box">
+          <p class="text-xs orbitron text-cyan-300 uppercase font-black tracking-widest mb-2">WALT</p>
+          <p class="text-lg font-bold">We are learning to write a strong conclusion that links back to our message and challenges the audience.</p>
+        </div>
+        <div class="sc-box">
+          <p class="text-xs orbitron text-emerald-300 uppercase font-black tracking-widest mb-2">Success Criteria</p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm md:text-base">
+            <li>I can return to my main idea.</li>
+            <li>I can remind the audience of my key points.</li>
+            <li>I can end with a strong final message.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mission-card mb-6">
+        <h3 class="orbitron text-xl font-black text-yellow-300 mb-2">YOUR MISSION</h3>
+        <p>Your conclusion should not just say <strong>“thank you for listening.”</strong> It should bring your message back, remind us why it matters, and leave the audience thinking.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-4 gap-4 mb-6">
+        <div class="glass-card p-5 border-cyan-500/30"><h3 class="text-cyan-300 orbitron font-black">1. Return</h3><p class="text-sm text-slate-300">Connect back to your hook or main message.</p></div>
+        <div class="glass-card p-5 border-purple-500/30"><h3 class="text-purple-300 orbitron font-black">2. Remind</h3><p class="text-sm text-slate-300">Briefly summarise your key points.</p></div>
+        <div class="glass-card p-5 border-yellow-500/30"><h3 class="text-yellow-300 orbitron font-black">3. Challenge</h3><p class="text-sm text-slate-300">Tell the audience what to think, feel, or do.</p></div>
+        <div class="glass-card p-5 border-emerald-500/30"><h3 class="text-emerald-300 orbitron font-black">4. Close</h3><p class="text-sm text-slate-300">End with a powerful final sentence.</p></div>
+      </div>
+
+      <div class="glass-card p-6 border-orange-500/30 mb-6">
+        <h3 class="orbitron text-xl font-black text-orange-300 mb-3">TEACHER MODEL</h3>
+        <p class="italic text-slate-200">In conclusion, my message is simple: our voices matter. I have shown you that our roots connect us to the past, our stories shape who we are, and our future depends on what we choose to protect today. If we want the next generation to stand proud, we must speak up now. My voice is ready — are you ready to listen?</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="glass-card p-6 border-cyan-500/30">
+          <h3 class="orbitron text-xl font-black text-cyan-300 mb-3">YOUR TASK</h3>
+          <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+            <li>Write your conclusion.</li>
+            <li>Make sure it links back to your main message.</li>
+            <li>End with a final sentence that leaves the audience thinking.</li>
+          </ol>
+        </div>
+        <div class="glass-card p-6 border-emerald-500/30">
+          <h3 class="orbitron text-xl font-black text-emerald-300 mb-3">PLENARY</h3>
+          <p class="marker text-2xl text-yellow-300">My final message is ______.</p>
+        </div>
+      </div>
+
+      <a class="link-btn bg-cyan-600 text-white" target="_blank" href="https://docs.google.com/document/d/1ni-vP1zjzzSXeT7LSiosMsge4tDWk32u69wbVX8OSg4/edit?tab=t.0">Open Speech Draft</a>
+    </section>
+
+    <!-- THURSDAY P3 -->
+    <section id="thursday3" class="slide">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-emerald-500 rounded-full shadow-[0_0_18px_#10b981]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-emerald-300">Full Draft Push</h2>
+          <span class="theme-pill bg-emerald-500/20 text-emerald-300">THURSDAY P3: CHECK THE STRUCTURE</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="walt-box">
+          <p class="text-xs orbitron text-cyan-300 uppercase font-black tracking-widest mb-2">WALT</p>
+          <p class="text-lg font-bold">We are learning to check that our speech has a hook, three body paragraphs, and a conclusion.</p>
+        </div>
+        <div class="sc-box">
+          <p class="text-xs orbitron text-emerald-300 uppercase font-black tracking-widest mb-2">Success Criteria</p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm md:text-base">
+            <li>I can check each part of my speech draft.</li>
+            <li>I can finish any missing section.</li>
+            <li>I can choose one part to improve next week.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 border-emerald-500/30 mb-6">
+        <h3 class="orbitron text-xl font-black text-emerald-300 mb-3">YOUR MISSION</h3>
+        <p class="text-slate-300">This is your full draft push. Your goal is to make sure your speech has a clear structure before we move into editing, publishing, practising, and presenting next week.</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-3 mb-6">
+        <div class="task-step"><span class="step-num">1</span>Hook / intro</div>
+        <div class="task-step"><span class="step-num">2</span>Paragraph 1</div>
+        <div class="task-step"><span class="step-num">3</span>Paragraph 2</div>
+        <div class="task-step"><span class="step-num">4</span>Paragraph 3</div>
+        <div class="task-step"><span class="step-num">5</span>Conclusion</div>
+      </div>
+
+      <div class="glass-card p-6 border-yellow-500/30 mb-6">
+        <h3 class="orbitron text-xl font-black text-yellow-300 mb-3">PLENARY</h3>
+        <p class="marker text-2xl text-yellow-300">The part I need to improve next is ______.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a class="link-btn bg-cyan-600 text-white" target="_blank" href="https://docs.google.com/document/d/1ni-vP1zjzzSXeT7LSiosMsge4tDWk32u69wbVX8OSg4/edit?tab=t.0">Open Speech Draft</a>
+        <a class="link-btn bg-emerald-600 text-white" target="_blank" href="https://classroom.google.com/c/ODQ0NTY3MzM2Mzc1/a/ODYzODM3OTI3NDky/details">Open Google Classroom Task</a>
+      </div>
+    </section>
+
+    <!-- FRIDAY -->
+    <section id="friday" class="slide">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-orange-500 rounded-full shadow-[0_0_18px_#f97316]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-orange-300">Finish-Line Draft Check</h2>
+          <span class="theme-pill bg-orange-500/20 text-orange-300">FRIDAY FOCUS: CHECK • READ • SET GOAL</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="walt-box">
+          <p class="text-xs orbitron text-cyan-300 uppercase font-black tracking-widest mb-2">WALT</p>
+          <p class="text-lg font-bold">We are learning to review our full speech draft and prepare for editing, publishing, and presenting next week.</p>
+        </div>
+        <div class="sc-box">
+          <p class="text-xs orbitron text-emerald-300 uppercase font-black tracking-widest mb-2">Success Criteria</p>
+          <ol class="list-decimal pl-5 space-y-1 text-sm md:text-base">
+            <li>I can check that my speech has all key parts.</li>
+            <li>I can read part of my speech aloud.</li>
+            <li>I can identify one editing goal for next week.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 border-orange-500/30 mb-6">
+        <h3 class="orbitron text-xl font-black text-orange-300 mb-3">YOUR MISSION</h3>
+        <p class="text-slate-300">Today is not a restart day. It is a finish-line check. Make sure your speech is ready for editing week.</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-3 mb-6">
+        <div class="task-step"><span class="step-num">1</span>Open your draft.</div>
+        <div class="task-step"><span class="step-num">2</span>Check structure.</div>
+        <div class="task-step"><span class="step-num">3</span>Read strongest section.</div>
+        <div class="task-step"><span class="step-num">4</span>Fix one thing.</div>
+        <div class="task-step"><span class="step-num">5</span>Write editing goal.</div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="glass-card p-6 border-emerald-500/30">
+          <h3 class="orbitron text-xl font-black text-emerald-300 mb-3">PARTNER FEEDBACK</h3>
+          <p class="marker text-xl text-yellow-300">I really heard your voice when you said ______.</p>
+          <p class="marker text-xl text-yellow-300 mt-3">One part you could make clearer is ______.</p>
+        </div>
+        <div class="glass-card p-6 border-yellow-500/30">
+          <h3 class="orbitron text-xl font-black text-yellow-300 mb-3">PLENARY</h3>
+          <p class="marker text-xl text-yellow-300">My editing goal for next week is to improve my ______ because ______.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a class="link-btn bg-cyan-600 text-white" target="_blank" href="https://docs.google.com/document/d/1ni-vP1zjzzSXeT7LSiosMsge4tDWk32u69wbVX8OSg4/edit?tab=t.0">Open Speech Draft</a>
+        <a class="link-btn bg-emerald-600 text-white" target="_blank" href="https://classroom.google.com/c/ODQ0NTY3MzM2Mzc1/a/ODYzODM3OTI3NDky/details">Open Google Classroom Task</a>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section id="links" class="slide">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-cyan-400 rounded-full shadow-[0_0_18px_#00f3ff]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-cyan-300">Links Hub</h2>
+          <span class="theme-pill bg-cyan-500/20 text-cyan-300">OPEN WHAT YOU NEED</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card p-6 border-cyan-500/30"><h3 class="orbitron text-cyan-300 font-black mb-3">Student Speech Draft</h3><a class="link-btn bg-cyan-600 text-white w-full" target="_blank" href="https://docs.google.com/document/d/1ni-vP1zjzzSXeT7LSiosMsge4tDWk32u69wbVX8OSg4/edit?tab=t.0">Open Draft</a></div>
+        <div class="glass-card p-6 border-emerald-500/30"><h3 class="orbitron text-emerald-300 font-black mb-3">Google Classroom Task</h3><a class="link-btn bg-emerald-600 text-white w-full" target="_blank" href="https://classroom.google.com/c/ODQ0NTY3MzM2Mzc1/a/ODYzODM3OTI3NDky/details">Open Task</a></div>
+        <div class="glass-card p-6 border-purple-500/30"><h3 class="orbitron text-purple-300 font-black mb-3">Google Classroom Material</h3><a class="link-btn bg-purple-600 text-white w-full" target="_blank" href="https://classroom.google.com/c/ODQ0NTY3MzM2Mzc1/m/ODU0MjIyMzEyMzI3/details">Open Material</a></div>
+        <div class="glass-card p-6 border-yellow-500/30"><h3 class="orbitron text-yellow-300 font-black mb-3">Reading Rotation</h3><a class="link-btn bg-yellow-400 text-black w-full" target="_blank" href="https://mohis79.github.io/pandora/">Open Rotation</a></div>
+        <div class="glass-card p-6 border-yellow-500/30"><h3 class="orbitron text-yellow-300 font-black mb-3">Pandora’s Box Text</h3><a class="link-btn bg-yellow-400 text-black w-full" target="_blank" href="https://bairdcallumj-alt.github.io/pandora/">Open Text</a></div>
+        <div class="glass-card p-6 border-blue-500/30"><h3 class="orbitron text-blue-300 font-black mb-3">Rotation Spreadsheet</h3><a class="link-btn bg-blue-600 text-white w-full" target="_blank" href="https://docs.google.com/spreadsheets/d/1DPDUZ38nj9_DWDfnTbHIm6vDDK5DLhDU8rKze6FnU2s/edit?gid=0#gid=0">Open Spreadsheet</a></div>
+        <div class="glass-card p-6 border-pink-500/30"><h3 class="orbitron text-pink-300 font-black mb-3">Blooket Plenary</h3><a class="link-btn bg-pink-600 text-white w-full" target="_blank" href="https://dashboard.blooket.com/set/6a09a4cf93e4e9542dfc9a72">Open Blooket</a></div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="slide">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="h-14 w-2 bg-orange-500 rounded-full shadow-[0_0_18px_#f97316]"></div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black orbitron text-orange-300">End of Week 5 Checklist</h2>
+          <span class="theme-pill bg-orange-500/20 text-orange-300">READY FOR EDITING WEEK?</span>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto glass-card p-8 border-orange-500/30">
+        <div class="space-y-4">
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Hook / Introduction</p><p class="text-xs text-slate-400">My hook or introduction is complete.</p></div></label>
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Paragraph 1</p><p class="text-xs text-slate-400">My first body paragraph is complete or nearly complete.</p></div></label>
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Paragraph 2</p><p class="text-xs text-slate-400">My second body paragraph is complete or nearly complete.</p></div></label>
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Paragraph 3</p><p class="text-xs text-slate-400">My third body paragraph is complete or nearly complete.</p></div></label>
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Conclusion</p><p class="text-xs text-slate-400">My conclusion is written.</p></div></label>
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Read Aloud</p><p class="text-xs text-slate-400">I have read part of my speech aloud.</p></div></label>
+          <label class="check-item"><input type="checkbox" class="w-6 h-6 mt-1"> <div><p class="font-bold">Editing Goal</p><p class="text-xs text-slate-400">I have written one editing goal for next week.</p></div></label>
+        </div>
+
+        <div class="mt-8 p-5 bg-orange-500/10 border border-orange-500/30 rounded-2xl text-center">
+          <p class="marker text-2xl text-orange-300">Next Week: Editing • Publishing • Practising • Presenting 🎤</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-time fixed bottom-0 left-0 right-0 p-4 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center text-[10px] uppercase orbitron tracking-widest text-slate-400">
+      <span>Room 05 • Humanities • Week 5</span>
+      <span id="live-time" class="text-cyan-300">00:00:00</span>
+    </div>
+  </footer>
+
+  <script>
+    function showSlide(event,id){
+      document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+      const target=document.getElementById(id);
+      if(target) target.classList.add('active');
+      document.querySelectorAll('.btn-nav').forEach(b=>b.classList.remove('active'));
+      if(event) event.currentTarget.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    setInterval(()=>{
+      const now=new Date();
+      const time=document.getElementById('live-time');
+      if(time) time.innerText=now.toLocaleTimeString();
+    },1000);
+  </script>
+</body>
+</html>
